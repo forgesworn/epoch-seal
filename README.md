@@ -17,6 +17,8 @@ It composes three things that already ship: Shamir shares and the kind
 30480 vault-share event from `dominion-protocol`, NIP-59 gift wraps from
 `nostr-tools`, and ring-signed ballots from `nostr-anon-vote`.
 
+**Needs:** Node.js 22+. Nostr keys for each circle member and a way to deliver gift wraps (Nostr relays or any mailbox). No money, no account.
+
 ## Install
 
 ```bash
