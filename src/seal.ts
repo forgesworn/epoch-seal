@@ -279,7 +279,7 @@ export function recoverEpoch(shares: OpenedShare[], opts: RecoverOptions = {}): 
   const distinct = new Map(shares.map((s) => [s.index, s]))
   if (distinct.size < threshold) throw new Error(`need ${threshold} distinct shares, have ${distinct.size}`)
   const chosen = [...distinct.values()].slice(0, threshold)
-  const key = reconstructCK(chosen.map((s) => ({ index: s.index, data: s.data })))
+  const key = reconstructCK(chosen.map((s) => ({ index: s.index, data: s.data })), threshold)
   if (keyCommitment(key) !== kc) throw new Error('reconstructed key does not match its commitment: the threshold or the shares were mislabelled')
   return key
 }

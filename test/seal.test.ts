@@ -43,6 +43,7 @@ describe('sealing', () => {
     expect(opened.every((o) => o.keeper === keeperPub && o.epochId === EPOCH && o.threshold === 3 && o.sealId === s.sealId && o.circle === s.circle && o.delaySeconds === DELAY)).toBe(true)
     expect(bytesToHex(recoverEpoch([opened[0]!, opened[2]!, opened[4]!]))).toBe(bytesToHex(epochKey))
     expect(bytesToHex(recoverEpoch([opened[1]!, opened[3]!, opened[4]!], { expected: { sealId: s.sealId, commitments: s.commitments } }))).toBe(bytesToHex(epochKey))
+    expect(recoverEpoch(opened)).toEqual(epochKey)
     expect(() => recoverEpoch([opened[0]!, opened[1]!])).toThrow(/need 3/)
     expect(() => openShare(s.shares[0]!.wrap, circle[(members.indexOf(s.shares[0]!.member) + 1) % 5]!)).toThrow()
   })
