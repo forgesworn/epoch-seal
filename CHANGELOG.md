@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.3 (2026-12-13)
+
+### Bug Fixes
+
+- pass the sealing threshold to Dominion recovery
+
+
+
 ## 0.2.2 (2026-10-19)
 
 ### Bug Fixes
